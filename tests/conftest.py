@@ -5,7 +5,7 @@ import pytest
 from opensearchpy import OpenSearch
 from testcontainers.community.opensearch import OpenSearchContainer
 
-OPENSEARCH_IMAGE = "opensearchproject/opensearch:3.8.0"
+OPENSEARCH_IMAGE = "opensearchproject/opensearch:3.10.1"
 
 
 @pytest.fixture(scope="session")
