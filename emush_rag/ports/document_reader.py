@@ -9,4 +9,3 @@ class DocumentReader(ABC):
     @abstractmethod
     def read_documents(self) -> list[Document]:
         """Read documents from a source and return them as a list of Documents"""
-        pass
