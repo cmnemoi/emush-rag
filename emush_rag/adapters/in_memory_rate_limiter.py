@@ -1,6 +1,6 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
-from typing import Dict, List, Protocol
+from typing import Protocol
 
 from emush_rag.ports.rate_limiter import RateLimiter
 
@@ -19,7 +19,7 @@ class InMemoryRateLimiter(RateLimiter):
     ):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
-        self.requests: Dict[str, List[datetime]] = defaultdict(list)
+        self.requests: dict[str, list[datetime]] = defaultdict(list)
         self.datetime = datetime_provider
 
     def _clean_old_requests(self, client_id: str) -> None:

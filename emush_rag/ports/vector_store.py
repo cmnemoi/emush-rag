@@ -9,7 +9,6 @@ class VectorStore(ABC):
     @abstractmethod
     def start_new_version(self) -> None:
         """Send the next indexed documents to a new, empty version of the store, not served yet."""
-        pass
 
     @abstractmethod
     def index_documents(self, documents: list[Document]) -> None:
@@ -18,7 +17,6 @@ class VectorStore(ABC):
     @abstractmethod
     def publish_new_version(self) -> None:
         """Serve the new version in place of the current one."""
-        pass
 
     @abstractmethod
     def get_relevant_documents(self, query: str, max_relevant_documents: int) -> list[Document]:

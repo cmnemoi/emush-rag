@@ -66,6 +66,6 @@ async def answer_question(
             request.question, request.chat_history, config.max_relevant_documents
         )
         return QuestionResponse(answer=answer, retrieved_documents=retrieved_documents)
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 - any failure becomes an HTTP 500
         trace.get_current_span().record_exception(error)
         raise HTTPException(status_code=HTTPStatus.INTERNAL_SERVER_ERROR, detail=str(error))

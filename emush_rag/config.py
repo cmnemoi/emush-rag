@@ -20,4 +20,4 @@ class Config:
     llm_api_base_url: str = "https://openrouter.ai/api/v1"
     openrouter_api_key: str | None = os.getenv("OPENROUTER_API_KEY")
     vector_store_url: str = os.getenv("VECTOR_STORE_URL", default="vector_store")
-    vector_store_port: int = int(os.getenv("VECTOR_STORE_PORT", default=9200))
+    vector_store_port: int = int(os.getenv("VECTOR_STORE_PORT", default="9200"))

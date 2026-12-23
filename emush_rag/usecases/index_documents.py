@@ -40,4 +40,4 @@ class IndexDocuments:
         self.vector_store.publish_new_version()
 
     def _split_documents_into_chunks(self, documents: list[Document]) -> list[Document]:
-        return list(set([chunk for document in documents for chunk in self.document_splitter.split(document)]))
+        return list({chunk for document in documents for chunk in self.document_splitter.split(document)})

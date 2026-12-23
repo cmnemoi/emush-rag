@@ -24,6 +24,7 @@ def test_should_import_cli_without_openrouter_api_key() -> None:
     result = subprocess.run(
         [sys.executable, "-c", "import emush_rag.cli.index_documents"],
         env=environment,
+        check=False,
         capture_output=True,
         text=True,
     )
