@@ -1,4 +1,4 @@
-# Weekly updates of images and actions, grouped into one pull request per ecosystem.
+# Weekly updates of dependencies, images and actions, grouped into one pull request per ecosystem.
 version: 2
 updates:
   - package-ecosystem: docker
@@ -21,4 +21,11 @@ updates:
       interval: weekly
     groups:
       github-actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python:
         patterns: ["*"]
