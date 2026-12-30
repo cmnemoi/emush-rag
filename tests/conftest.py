@@ -5,7 +5,19 @@ import pytest
 from opensearchpy import OpenSearch
 from testcontainers.community.opensearch import OpenSearchContainer
 
+import emush_rag.production  # noqa: F401 - registers the in-memory rate limiter
+import tests.test_doubles  # noqa: F401 - registers the fakes
+from emush_rag.adapters.system_clock import SystemClock
+from emush_rag.ports.clock import Clock
+from emush_rag.services import provide, test_scope
+
 OPENSEARCH_IMAGE = "opensearchproject/opensearch:3.10.1"
+
+
+@pytest.fixture(autouse=True)
+def fake_services() -> Iterator[None]:
+    with test_scope():
+        yield
 
 
 @pytest.fixture(scope="session")
@@ -31,3 +43,10 @@ def opensearch_client(opensearch_container: OpenSearchContainer) -> Iterator[Ope
     client = opensearch_container.get_client()
     yield client
     client.indices.delete(index="*")
+
+
+@pytest.fixture
+def real_clock() -> Iterator[None]:
+    """Versions of the vector store are named after the time: they need a clock that moves."""
+    with provide({Clock: SystemClock()}):
+        yield

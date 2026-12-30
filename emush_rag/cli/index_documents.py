@@ -1,19 +1,22 @@
 import typer
 
+import emush_rag.production  # noqa: F401 - registers the production implementations
 from emush_rag.adapters.file_system_json_document_reader import FileSystemJsonDocumentReader
 from emush_rag.adapters.langchain_recursive_character_document_splitter import (
     LangchainRecursiveCharacterDocumentSplitter,
 )
-from emush_rag.adapters.openai_embedder import OpenAIEmbedder
 from emush_rag.adapters.opensearch_vector_store import OpenSearchVectorStore
 from emush_rag.config import Config
-from emush_rag.ports.embedder import Embedder
+from emush_rag.ports.document_reader import DocumentReader
+from emush_rag.ports.document_splitter import DocumentSplitter
+from emush_rag.ports.vector_store import VectorStore
+from emush_rag.services import provide
 from emush_rag.usecases.index_documents import IndexDocuments
 
 config = Config()
 
 
-def create_app(embedder: Embedder) -> typer.Typer:
+def create_app() -> typer.Typer:
     app = typer.Typer()
 
     @app.command()
@@ -32,18 +35,19 @@ def create_app(embedder: Embedder) -> typer.Typer:
             host=vector_store_url,
             port=vector_store_port,
             alias=index_alias,
-            embedder=embedder,
         )
-        index_documents_usecase = IndexDocuments(
-            document_reader=FileSystemJsonDocumentReader(data_directory=data_dir),
-            vector_store=vector_store,
-            document_splitter=LangchainRecursiveCharacterDocumentSplitter(
-                chunk_size=nb_characters_per_document,
-                chunk_overlap=config.indexation_chunk_overlap,
-            ),
-            batch_size=batch_size,
+        document_splitter = LangchainRecursiveCharacterDocumentSplitter(
+            chunk_size=nb_characters_per_document,
+            chunk_overlap=config.indexation_chunk_overlap,
         )
-        index_documents_usecase.execute()
+        with provide(
+            {
+                DocumentReader: FileSystemJsonDocumentReader(data_directory=data_dir),
+                DocumentSplitter: document_splitter,
+                VectorStore: vector_store,
+            }
+        ):
+            IndexDocuments(batch_size=batch_size).execute()
 
         indexed_documents = vector_store.get_all_documents()
         typer.echo(f"{len(indexed_documents)} documents indexed successfully!")
@@ -52,13 +56,7 @@ def create_app(embedder: Embedder) -> typer.Typer:
 
 
 def app() -> None:
-    embedder = OpenAIEmbedder(
-        model=config.embedding_model,
-        dimension=config.embedding_dimension,
-        api_key=config.openrouter_api_key,
-        base_url=config.llm_api_base_url,
-    )
-    create_app(embedder=embedder)()
+    create_app()()
 
 
 if __name__ == "__main__":

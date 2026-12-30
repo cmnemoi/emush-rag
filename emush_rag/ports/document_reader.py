@@ -1,9 +1,10 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 
 from emush_rag.models.document import Document
+from emush_rag.services import Service
 
 
-class DocumentReader(ABC):
+class DocumentReader(Service):
     """Port interface for reading documents from a source"""
 
     @abstractmethod

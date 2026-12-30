@@ -1,7 +1,9 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
+
+from emush_rag.services import Service
 
 
-class RateLimiter(ABC):
+class RateLimiter(Service):
     """Port for rate limiting functionality"""
 
     @abstractmethod

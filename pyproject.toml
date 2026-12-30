@@ -60,6 +60,10 @@ test = [
 [tool.pytest.ini_options]
 testpaths = ["tests/"]
 
+[tool.mypy]
+# Services are looked up by their abstract port.
+disable_error_code = ["type-abstract"]
+
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
 # uv.lock records the project version: lock again so that the release commit passes `uv sync --locked`.

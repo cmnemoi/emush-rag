@@ -1,9 +1,10 @@
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 
 from emush_rag.models.document import Document
+from emush_rag.services import Service
 
 
-class VectorStore(ABC):
+class VectorStore(Service):
     """Vector store interface. This is where we will store our documents for them being used by the RAG model."""
 
     @abstractmethod

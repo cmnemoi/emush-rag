@@ -1,21 +1,22 @@
 import math
 import zlib
+from datetime import datetime, timedelta
 
 from emush_rag.models.document import Document
+from emush_rag.ports.clock import Clock
 from emush_rag.ports.document_reader import DocumentReader
 from emush_rag.ports.embedder import Embedder
 from emush_rag.ports.llm_client import ChatMessage, LLMClient
 from emush_rag.ports.vector_store import VectorStore
-from emush_rag.usecases.answer_user_question import AnswerUserQuestion
 
 
+@VectorStore.test
 class FakeVectorStore(VectorStore):
     """
-    Fake vector store for testing purposes. It returns predefined documents.
+    In-memory vector store. It finds the published documents sharing the most words with the query.
     """
 
-    def __init__(self, documents_to_return: list[Document] | None = None, fails_on_batch: int | None = None):
-        self.documents_to_return = documents_to_return or []
+    def __init__(self, fails_on_batch: int | None = None):
         self.published_documents: list[Document] = []
         self.new_version_documents: list[Document] = []
         self.fails_on_batch = fails_on_batch
@@ -37,12 +38,16 @@ class FakeVectorStore(VectorStore):
         self.published_documents = self.new_version_documents
 
     def get_relevant_documents(self, query: str, max_relevant_documents: int) -> list[Document]:
-        return self.documents_to_return[:max_relevant_documents]
+        words = set(query.lower().split())
+        scores = [(len(words & set(d.content.lower().split())), d) for d in self.published_documents]
+        ranked = sorted((pair for pair in scores if pair[0]), key=lambda pair: pair[0], reverse=True)
+        return [document for _, document in ranked[:max_relevant_documents]]
 
     def should_be_called_times(self, times: int):
         assert self.nb_calls == times
 
 
+@Embedder.test
 class FakeEmbedder(Embedder):
     """
     Fake embedder for testing purposes. Texts sharing words get close vectors, without calling any API.
@@ -62,6 +67,7 @@ class FakeEmbedder(Embedder):
         return [component / norm for component in vector]
 
 
+@LLMClient.test
 class FakeLLMClient(LLMClient):
     """
     Fake LLM client for testing purposes. It returns predefined responses.
@@ -79,12 +85,14 @@ class FakeLLMClient(LLMClient):
         return self.expected_response
 
 
+@DocumentReader.test
 class InMemoryJsonDocumentReader(DocumentReader):
     """
     Fake document reader for testing purposes. It returns predefined documents.
     """
 
-    json_entries: list[Document]
+    def __init__(self) -> None:
+        self.json_entries: list[Document] = []
 
     def read_documents(self) -> list[Document]:
         return self.json_entries
@@ -93,8 +101,15 @@ class InMemoryJsonDocumentReader(DocumentReader):
         self.json_entries = json_entries
 
 
-def fake_answer_user_question():
-    vector_store = FakeVectorStore()
-    llm_client = FakeLLMClient()
+@Clock.test
+class FakeClock(Clock):
+    """Clock standing still until told to advance."""
 
-    return AnswerUserQuestion(llm_client=llm_client, vector_store=vector_store)
+    def __init__(self, initial_time: datetime = datetime(2024, 1, 1)):
+        self.current_time = initial_time
+
+    def now(self) -> datetime:
+        return self.current_time
+
+    def advance(self, seconds: int) -> None:
+        self.current_time += timedelta(seconds=seconds)

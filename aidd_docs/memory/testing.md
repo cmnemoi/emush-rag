@@ -4,7 +4,7 @@
 
 - `tests/unit`: use cases against handwritten fakes of the ports.
 - `tests/integration`: each adapter against the real thing: OpenSearch in a testcontainer, OpenRouter over the network.
-- `tests/e2e`: the FastAPI app through `TestClient` and the Typer CLI, with dependency overrides.
+- `tests/e2e`: the FastAPI app through `TestClient` and the Typer CLI, with the fakes.
 
 ## Tools
 
@@ -14,7 +14,8 @@
 ## Conventions
 
 - Handwritten in-memory fakes over mocks, in `tests/test_doubles/`.
-- Time is injected (`datetime_provider`) and faked with `FakeDateTime`.
+- Fakes register themselves with `@Port.test`; every test gets fresh ones (`fake_services` in `tests/conftest.py`), and `provide()` replaces one.
+- Time comes from the `Clock` port, faked with `FakeClock`.
 - Given-When-Then structure; test names state the expected behaviour with "should".
 - Integration tests call OpenRouter for real: they need `OPENROUTER_API_KEY` and cost credits.
 

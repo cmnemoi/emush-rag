@@ -1,12 +1,13 @@
-from datetime import datetime
 from typing import cast
 
 from opensearchpy import OpenSearch, helpers
 
 from emush_rag.config import Config
 from emush_rag.models.document import Document, DocumentMetadata
+from emush_rag.ports.clock import Clock
 from emush_rag.ports.embedder import Embedder
 from emush_rag.ports.vector_store import VectorStore
+from emush_rag.services import needs
 
 config = Config()
 
@@ -19,22 +20,23 @@ class OpenSearchVectorStore(VectorStore):
     Each version of the store is an index named after the alias, which serves the published version.
     """
 
+    clock = needs(Clock)
+    embedder = needs(Embedder)
+
     def __init__(
         self,
         host: str,
         port: int,
         alias: str,
-        embedder: Embedder,
         keyword_weight: float = config.hybrid_search_keyword_weight,
     ):
         self.client = OpenSearch(hosts=[{"host": host, "port": port}])
         self.alias = alias
-        self.embedder = embedder
         self.keyword_weight = keyword_weight
         self.index_being_written = alias
 
     def start_new_version(self) -> None:
-        self.index_being_written = f"{self.alias}-{datetime.now():%Y%m%d%H%M%S%f}"
+        self.index_being_written = f"{self.alias}-{self.clock.now():%Y%m%d%H%M%S%f}"
         self.client.indices.create(
             index=self.index_being_written,
             body={

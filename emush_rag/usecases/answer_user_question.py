@@ -2,12 +2,12 @@ from emush_rag.models.document import Document
 from emush_rag.ports.llm_client import ChatMessage, LLMClient
 from emush_rag.ports.vector_store import VectorStore
 from emush_rag.prompts import REFORMULATION_PROMPT, SYSTEM_PROMPT
+from emush_rag.services import needs
 
 
 class AnswerUserQuestion:
-    def __init__(self, llm_client: LLMClient, vector_store: VectorStore):
-        self.llm_client = llm_client
-        self.vector_store = vector_store
+    llm_client = needs(LLMClient)
+    vector_store = needs(VectorStore)
 
     def execute(
         self, question: str, chat_history: list[ChatMessage], max_relevant_documents: int

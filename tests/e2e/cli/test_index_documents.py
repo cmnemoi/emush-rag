@@ -13,7 +13,6 @@ from typer.testing import CliRunner, Result
 from emush_rag.adapters.opensearch_vector_store import OpenSearchVectorStore
 from emush_rag.cli.index_documents import create_app
 from tests.conftest import OpenSearchAddress
-from tests.test_doubles import FakeEmbedder
 
 
 def test_should_import_cli_without_openrouter_api_key() -> None:
@@ -35,7 +34,7 @@ def test_should_import_cli_without_openrouter_api_key() -> None:
 
 class TestIndexDocumentsCLI:
     @pytest.fixture(autouse=True)
-    def setup(self, opensearch_address: OpenSearchAddress, opensearch_client: OpenSearch) -> None:
+    def setup(self, opensearch_address: OpenSearchAddress, opensearch_client: OpenSearch, real_clock: None) -> None:
         self.opensearch_address = opensearch_address
         self.sample_documents = self._create_sample_documents()
         self.temp_dir = self._create_temp_dir()
@@ -119,7 +118,7 @@ class TestIndexDocumentsCLI:
             "--index-alias",
             index_alias,
         ]
-        return runner.invoke(create_app(embedder=FakeEmbedder()), args)
+        return runner.invoke(create_app(), args)
 
     def _assert_command_succeeded(self, result: Result, nb_documents: int = 2) -> None:
         assert result.exit_code == 0, result.output
@@ -130,7 +129,6 @@ class TestIndexDocumentsCLI:
             host=self.opensearch_address.host,
             port=self.opensearch_address.port,
             alias=index_alias,
-            embedder=FakeEmbedder(),
         )
         return vector_store.get_all_documents()
 

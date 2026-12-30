@@ -4,6 +4,7 @@ from emush_rag.models.document import Document
 from emush_rag.ports.document_reader import DocumentReader
 from emush_rag.ports.document_splitter import DocumentSplitter
 from emush_rag.ports.vector_store import VectorStore
+from emush_rag.services import needs
 
 
 class IndexDocuments:
@@ -12,16 +13,11 @@ class IndexDocuments:
     Chunks are indexed in a new version of the store, served only once complete.
     """
 
-    def __init__(
-        self,
-        document_reader: DocumentReader,
-        vector_store: VectorStore,
-        document_splitter: DocumentSplitter,
-        batch_size: int = 10,
-    ):
-        self.document_reader = document_reader
-        self.vector_store = vector_store
-        self.document_splitter = document_splitter
+    document_reader = needs(DocumentReader)
+    vector_store = needs(VectorStore)
+    document_splitter = needs(DocumentSplitter)
+
+    def __init__(self, batch_size: int = 10):
         self.batch_size = batch_size
 
     def execute(self) -> None:

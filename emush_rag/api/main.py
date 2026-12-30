@@ -1,13 +1,13 @@
 from http import HTTPStatus
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from opentelemetry import trace
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.instrumentation.openai import OpenAIInstrumentor
 
+import emush_rag.production  # noqa: F401 - registers the production implementations
 from emush_rag import __version__
-from emush_rag.api.dependencies import answer_user_question, rate_limiter
 from emush_rag.api.middleware import RateLimitMiddleware
 from emush_rag.api.models import QuestionRequest, QuestionResponse
 from emush_rag.api.observability import tracer_provider
@@ -32,10 +32,7 @@ app.add_middleware(
     max_age=3_600,
 )
 
-app.add_middleware(
-    RateLimitMiddleware,
-    rate_limiter=rate_limiter(),
-)
+app.add_middleware(RateLimitMiddleware)
 
 config = Config()
 
@@ -57,12 +54,9 @@ async def get_version():
     path="/api/questions",
     response_model=QuestionResponse,
 )
-async def answer_question(
-    request: QuestionRequest,
-    usecase: AnswerUserQuestion = Depends(answer_user_question),
-) -> QuestionResponse:
+async def answer_question(request: QuestionRequest) -> QuestionResponse:
     try:
-        answer, retrieved_documents = usecase.execute(
+        answer, retrieved_documents = AnswerUserQuestion().execute(
             request.question, request.chat_history, config.max_relevant_documents
         )
         return QuestionResponse(answer=answer, retrieved_documents=retrieved_documents)
