@@ -2,6 +2,7 @@ import random
 import string
 
 import pytest
+from pytest_doubles import Wire
 
 from emush_rag.adapters.langchain_recursive_character_document_splitter import (
     LangchainRecursiveCharacterDocumentSplitter,
@@ -13,19 +14,14 @@ from tests.test_doubles.test_doubles import InMemoryJsonDocumentReader
 
 
 class TestIndexDocuments:
-    def setup_method(self):
-        self.document_reader = InMemoryJsonDocumentReader()
-        self.vector_store = FakeVectorStore()
-        self.chunk_size = 100
-        self.batch_size = 10
-        self.index_documents = IndexDocuments(
-            document_reader=self.document_reader,
-            vector_store=self.vector_store,
-            document_splitter=LangchainRecursiveCharacterDocumentSplitter(
-                chunk_size=self.chunk_size,
-                chunk_overlap=0,
-            ),
-            batch_size=self.batch_size,
+    @pytest.fixture(autouse=True)
+    def setup(self, wire: Wire, document_reader: InMemoryJsonDocumentReader, vector_store: FakeVectorStore) -> None:
+        self.document_reader = document_reader
+        self.vector_store = vector_store
+        self.index_documents = wire(
+            IndexDocuments,
+            document_splitter=LangchainRecursiveCharacterDocumentSplitter(chunk_size=100, chunk_overlap=0),
+            batch_size=10,
         )
 
     def test_should_index_small_documents_without_splitting_them(self):

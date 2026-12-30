@@ -45,6 +45,7 @@ indexation = [
 ]
 lint = [
     "mypy>=1.19.1",
+    "pytest-doubles>=0.1.0",
     "pytest-mypy>=1.0.1",
     "ruff>=0.15.4",
     "testcontainers[opensearch]>=4.15.0",
@@ -54,6 +55,7 @@ test = [
     "pytest>=9.0.2",
     "pytest-cov>=7.0.0",
     "pytest-asyncio>=1.3.0",
+    "pytest-doubles>=0.1.0",
     "testcontainers[opensearch]>=4.15.0",
 ]
 

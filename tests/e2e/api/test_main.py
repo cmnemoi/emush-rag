@@ -7,7 +7,7 @@ from emush_rag import __version__
 from emush_rag.api.dependencies import rate_limiter
 from emush_rag.api.main import answer_user_question, app
 from emush_rag.api.middleware import RateLimitMiddleware
-from tests.test_doubles import fake_answer_user_question
+from emush_rag.usecases.answer_user_question import AnswerUserQuestion
 from tests.test_doubles.fake_datetime import FakeDateTime
 
 client = TestClient(app)
@@ -26,7 +26,7 @@ def test_rate_limiter(fake_datetime_provider):
 
 
 @pytest.fixture
-def setup_api(test_rate_limiter):
+def setup_api(test_rate_limiter, usecase: AnswerUserQuestion):
     """Setup middleware and dependency overrides for tests"""
     # Clear existing middlewares
     app.user_middleware = []
@@ -34,7 +34,7 @@ def setup_api(test_rate_limiter):
     app.add_middleware(RateLimitMiddleware, rate_limiter=test_rate_limiter)
 
     # Setup dependency overrides
-    app.dependency_overrides[answer_user_question] = fake_answer_user_question
+    app.dependency_overrides[answer_user_question] = lambda: usecase
 
     yield
 
