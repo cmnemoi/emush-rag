@@ -482,7 +482,7 @@ requires-dist = [
 dev = [
     { name = "pytest-watcher", specifier = ">=0.6.3" },
     { name = "python-semantic-release", specifier = ">=10.5.3" },
-    { name = "typer", specifier = ">=0.27,<0.30" },
+    { name = "typer", specifier = ">=0.27,<0.31" },
 ]
 indexation = [{ name = "mush-wikis-scraper", specifier = ">=5.0.0" }]
 lint = [
@@ -1377,7 +1377,7 @@ wheels = [
 
 [[package]]
 name = "opentelemetry-instrumentation-openai"
-version = "0.64.1"
+version = "0.64.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "opentelemetry-api" },
@@ -1385,9 +1385,9 @@ dependencies = [
     { name = "opentelemetry-semantic-conventions" },
     { name = "opentelemetry-semantic-conventions-ai" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e1/c7/e6d0098287591b0ea5e729e1e4bdc8f64cb923bac627ba936fdfaa3cbef1/opentelemetry_instrumentation_openai-0.64.1.tar.gz", hash = "sha256:58f39dc4ce0ec34137023f05782ced2a2920f24f481227a025901c7aaa4987e8", size = 7408807, upload-time = "2026-12-14T14:31:20.353Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/07/6d/95b2b29f0a0a599e86d6a47e04834b8f67448a30cbabad8a87c97962237f/opentelemetry_instrumentation_openai-0.64.2.tar.gz", hash = "sha256:c5b53cbc724c6a6c9b283449bfbc3513def8c725d38186d3ee02166799b8526a", size = 7413254, upload-time = "2026-12-22T14:20:08.897Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/f0/bd98ea33e564674d59c9dd1fc7958249823b143e20b81ead6efe62edd0fd/opentelemetry_instrumentation_openai-0.64.1-py3-none-any.whl", hash = "sha256:4af09223fd7d79e666bc28e01cac7ca22d24cf05b6c0f02b3dfce52671e6b760", size = 48559, upload-time = "2026-12-14T14:30:43.664Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/40/3d007cda5a6fb89bad86855d09cca74edd8bdca52c7bbbca69a0a0b70cca/opentelemetry_instrumentation_openai-0.64.2-py3-none-any.whl", hash = "sha256:5050c48c8b1b22db3859c7080ac8e44e90239f81bed55505ac2abeac0b8f8fae", size = 50237, upload-time = "2026-12-22T14:19:33.631Z" },
 ]
 
 [[package]]
@@ -2087,7 +2087,7 @@ wheels = [
 
 [[package]]
 name = "typer"
-version = "0.29.5"
+version = "0.30.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -2096,9 +2096,9 @@ dependencies = [
     { name = "rich" },
     { name = "shellingham" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz", hash = "sha256:10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68", size = 209246, upload-time = "2026-12-18T15:48:00.796Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/51/023fa24a8cae06262fa95852a55cf91f243b32cc353af74fe23b2cfb770a/typer-0.30.1.tar.gz", hash = "sha256:bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0", size = 212779, upload-time = "2026-12-26T13:11:23.797Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0b/83/931bcfca2b987c78713060d24dcd017f39584588d0a6e0caafff037a4089/typer-0.29.5-py3-none-any.whl", hash = "sha256:4faa8363dddaf3637e17aa3c172ae6d8e036da07cf8956d405e9acaff78d737b", size = 124255, upload-time = "2026-12-18T15:47:59.879Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/1a/2e6a4175e32b1761f722d58d0cabcf3120ba4b6f36d83600d93c67a299d8/typer-0.30.1-py3-none-any.whl", hash = "sha256:598887a1a4367d0d2ff3d94006e35a60acd410a6911c63d1df4250e70391b0bd", size = 124277, upload-time = "2026-12-26T13:11:22.272Z" },
 ]
 
 [[package]]
