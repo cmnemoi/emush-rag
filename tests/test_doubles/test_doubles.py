@@ -10,7 +10,6 @@ from emush_rag.ports.llm_client import ChatMessage, LLMClient
 from emush_rag.ports.vector_store import VectorStore
 
 
-@VectorStore.test
 class FakeVectorStore(VectorStore):
     """
     In-memory vector store. It finds the published documents sharing the most words with the query.
@@ -47,7 +46,6 @@ class FakeVectorStore(VectorStore):
         assert self.nb_calls == times
 
 
-@Embedder.test
 class FakeEmbedder(Embedder):
     """
     Fake embedder for testing purposes. Texts sharing words get close vectors, without calling any API.
@@ -67,7 +65,6 @@ class FakeEmbedder(Embedder):
         return [component / norm for component in vector]
 
 
-@LLMClient.test
 class FakeLLMClient(LLMClient):
     """
     Fake LLM client for testing purposes. It returns predefined responses.
@@ -85,7 +82,6 @@ class FakeLLMClient(LLMClient):
         return self.expected_response
 
 
-@DocumentReader.test
 class InMemoryJsonDocumentReader(DocumentReader):
     """
     Fake document reader for testing purposes. It returns predefined documents.
@@ -101,7 +97,6 @@ class InMemoryJsonDocumentReader(DocumentReader):
         self.json_entries = json_entries
 
 
-@Clock.test
 class FakeClock(Clock):
     """Clock standing still until told to advance."""
 

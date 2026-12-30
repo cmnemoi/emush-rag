@@ -14,7 +14,7 @@
 ## Conventions
 
 - Handwritten in-memory fakes over mocks, in `tests/test_doubles/`.
-- Fakes register themselves with `@Port.test`; every test gets fresh ones (`fake_services` in `tests/conftest.py`), and `provide()` replaces one.
+- A port finds its fake in `tests/test_doubles/` by inheritance; every test gets fresh ones (`fake_services` in `tests/conftest.py`), and `provide()` replaces one.
 - Time comes from the `Clock` port, faked with `FakeClock`.
 - Given-When-Then structure; test names state the expected behaviour with "should".
 - Integration tests call OpenRouter for real: they need `OPENROUTER_API_KEY` and cost credits.

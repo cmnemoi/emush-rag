@@ -1,17 +1,24 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
 
+from emush_rag.config import Config
 from emush_rag.ports.clock import Clock
 from emush_rag.ports.rate_limiter import RateLimiter
 from emush_rag.services import needs
 
+config = Config()
 
-class InMemoryRateLimiter(RateLimiter):
+
+class InMemoryRateLimiter(RateLimiter, in_tests=True):
     """In-memory implementation of rate limiting"""
 
     clock = needs(Clock)
 
-    def __init__(self, max_requests: int = 5, window_seconds: int = 60):
+    def __init__(
+        self,
+        max_requests: int = config.rate_limit_max_requests,
+        window_seconds: int = config.rate_limit_window_seconds,
+    ):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self.requests: dict[str, list[datetime]] = defaultdict(list)

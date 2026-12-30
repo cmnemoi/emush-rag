@@ -23,7 +23,7 @@ flowchart LR
 
 ## Key decisions
 
-- Hexagonal: use cases depend on abstract `ports/` only; `adapters/` implement them; use cases declare them with `needs()`, `production.py` registers the concrete adapters and `cli/` replaces those set by its options.
+- Hexagonal: use cases depend on abstract `ports/` only; `adapters/` implement them; use cases declare them with `needs()`, which finds the adapter inheriting from the port in `adapters/`, and `cli/` replaces those set by its options.
 - One `Config` dataclass (`emush_rag/config.py`) holds every tunable; only secrets and the vector store address come from the environment.
 - The answer is grounded in retrieved context only: the prompt asks for "I don't know" otherwise, and for the question's language.
 - With a chat history, the LLM first reformulates the question; retrieval uses the reformulation.

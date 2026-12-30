@@ -1,10 +1,18 @@
 from openai import OpenAI
 
+from emush_rag.config import Config
 from emush_rag.ports.llm_client import ChatMessage, LLMClient
+
+config = Config()
 
 
 class OpenAILLMClient(LLMClient):
-    def __init__(self, model: str, api_key: str | None, base_url: str):
+    def __init__(
+        self,
+        model: str = config.chat_model,
+        api_key: str | None = config.openrouter_api_key,
+        base_url: str = config.llm_api_base_url,
+    ):
         self.client = OpenAI(api_key=api_key, base_url=base_url)
         self.model = model
 

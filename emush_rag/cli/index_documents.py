@@ -1,15 +1,11 @@
 import typer
 
-import emush_rag.production  # noqa: F401 - registers the production implementations
 from emush_rag.adapters.file_system_json_document_reader import FileSystemJsonDocumentReader
 from emush_rag.adapters.langchain_recursive_character_document_splitter import (
     LangchainRecursiveCharacterDocumentSplitter,
 )
 from emush_rag.adapters.opensearch_vector_store import OpenSearchVectorStore
 from emush_rag.config import Config
-from emush_rag.ports.document_reader import DocumentReader
-from emush_rag.ports.document_splitter import DocumentSplitter
-from emush_rag.ports.vector_store import VectorStore
 from emush_rag.services import provide
 from emush_rag.usecases.index_documents import IndexDocuments
 
@@ -36,16 +32,10 @@ def create_app() -> typer.Typer:
             port=vector_store_port,
             alias=index_alias,
         )
-        document_splitter = LangchainRecursiveCharacterDocumentSplitter(
-            chunk_size=nb_characters_per_document,
-            chunk_overlap=config.indexation_chunk_overlap,
-        )
         with provide(
-            {
-                DocumentReader: FileSystemJsonDocumentReader(data_directory=data_dir),
-                DocumentSplitter: document_splitter,
-                VectorStore: vector_store,
-            }
+            FileSystemJsonDocumentReader(data_directory=data_dir),
+            LangchainRecursiveCharacterDocumentSplitter(chunk_size=nb_characters_per_document),
+            vector_store,
         ):
             IndexDocuments(batch_size=batch_size).execute()
 

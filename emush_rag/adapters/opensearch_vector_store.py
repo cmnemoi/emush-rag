@@ -25,9 +25,9 @@ class OpenSearchVectorStore(VectorStore):
 
     def __init__(
         self,
-        host: str,
-        port: int,
-        alias: str,
+        host: str = config.vector_store_url,
+        port: int = config.vector_store_port,
+        alias: str = config.index_alias,
         keyword_weight: float = config.hybrid_search_keyword_weight,
     ):
         self.client = OpenSearch(hosts=[{"host": host, "port": port}])

@@ -1,6 +1,5 @@
 import random
 import string
-from typing import cast
 
 import pytest
 
@@ -8,9 +7,6 @@ from emush_rag.adapters.langchain_recursive_character_document_splitter import (
     LangchainRecursiveCharacterDocumentSplitter,
 )
 from emush_rag.models.document import Document, DocumentMetadata
-from emush_rag.ports.document_reader import DocumentReader
-from emush_rag.ports.document_splitter import DocumentSplitter
-from emush_rag.ports.vector_store import VectorStore
 from emush_rag.services import get, provide
 from emush_rag.usecases.index_documents import IndexDocuments
 from tests.test_doubles import FakeVectorStore, InMemoryJsonDocumentReader
@@ -19,11 +15,10 @@ from tests.test_doubles import FakeVectorStore, InMemoryJsonDocumentReader
 class TestIndexDocuments:
     @pytest.fixture(autouse=True)
     def setup(self):
-        self.document_reader = cast(InMemoryJsonDocumentReader, get(DocumentReader))
-        self.vector_store = cast(FakeVectorStore, get(VectorStore))
-        splitter = LangchainRecursiveCharacterDocumentSplitter(chunk_size=100, chunk_overlap=0)
-        with provide({DocumentSplitter: splitter}):
-            self.index_documents = IndexDocuments(batch_size=10)
+        self.document_reader = get(InMemoryJsonDocumentReader)
+        self.vector_store = get(FakeVectorStore)
+        self.index_documents = IndexDocuments(batch_size=10)
+        with provide(LangchainRecursiveCharacterDocumentSplitter(chunk_size=100, chunk_overlap=0)):
             yield
 
     def test_should_index_small_documents_without_splitting_them(self):

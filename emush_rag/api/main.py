@@ -6,7 +6,6 @@ from opentelemetry import trace
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.instrumentation.openai import OpenAIInstrumentor
 
-import emush_rag.production  # noqa: F401 - registers the production implementations
 from emush_rag import __version__
 from emush_rag.api.middleware import RateLimitMiddleware
 from emush_rag.api.models import QuestionRequest, QuestionResponse

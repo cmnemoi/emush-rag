@@ -1,10 +1,7 @@
-from typing import cast
-
 from fastapi.testclient import TestClient
 
 from emush_rag import __version__
 from emush_rag.api.main import app
-from emush_rag.ports.clock import Clock
 from emush_rag.services import get
 from tests.test_doubles import FakeClock
 
@@ -28,7 +25,7 @@ def test_rate_limiting():
     assert "Too many requests" in response.json()["detail"]
 
     # Advance time by 60 seconds to reset the rate limit window
-    cast(FakeClock, get(Clock)).advance(60)
+    get(FakeClock).advance(60)
 
     # Should be able to make requests again
     response = ask_question()
