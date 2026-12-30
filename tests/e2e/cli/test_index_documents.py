@@ -16,9 +16,9 @@ from tests.conftest import OpenSearchAddress
 from tests.test_doubles import FakeEmbedder
 
 
-def test_should_import_cli_without_openrouter_api_key() -> None:
-    # Given no OpenRouter API key, like in CI runs without secrets
-    environment = {**os.environ, "OPENROUTER_API_KEY": "", "OPENAI_API_KEY": ""}
+def test_should_import_cli_without_api_key() -> None:
+    # Given no API key, like in CI runs without secrets
+    environment = {**os.environ, "ANTHROPIC_API_KEY": ""}
 
     # When importing the CLI module
     result = subprocess.run(

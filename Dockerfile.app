@@ -18,6 +18,10 @@ ADD . /app
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-editable
 
+# Ship the embedding model in the image: the API then starts without downloading anything.
+ENV FASTEMBED_CACHE_PATH=/app/models
+RUN /app/.venv/bin/python -c "from emush_rag.adapters.local_embedder import LocalEmbedder; LocalEmbedder().embed_question('')"
+
 # Step 2: Run the application
 FROM python:3.13-slim
 
@@ -29,6 +33,8 @@ RUN useradd --system --uid 10001 --create-home app
 
 # Copy the environment, but not the source code
 COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder --chmod=755 /app/models /app/models
+ENV FASTEMBED_CACHE_PATH=/app/models HF_HUB_OFFLINE=1
 
 USER app
 

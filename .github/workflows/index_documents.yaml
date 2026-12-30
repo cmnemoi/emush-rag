@@ -41,8 +41,6 @@ jobs:
           chmod 600 ~/.ssh/server
           printf '%s\n' "$SERVER_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
       - name: Index documents
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY_PROD }}
         run: >-
           ./scripts/index-production-documents
           -p ${{ vars.SERVER_SSH_PORT }} -i ~/.ssh/server -o IdentitiesOnly=yes

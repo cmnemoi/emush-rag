@@ -12,7 +12,7 @@ flowchart TD
 
 - `emush_rag/usecases`: the two business flows, answering a question and indexing documents.
 - `emush_rag/ports`: abstract interfaces (LLM client, embedder, vector store, reader, splitter, rate limiter).
-- `emush_rag/adapters`: OpenRouter, OpenSearch, LangChain splitter, JSON file reader, in-memory rate limiter.
+- `emush_rag/adapters`: Claude, local embedder, OpenSearch, LangChain splitter, JSON file reader, in-memory rate limiter.
 - `emush_rag/api`: FastAPI app, middleware, request models, dependency wiring, observability.
 - `emush_rag/cli`: the indexation command.
 - `emush_rag/prompts.py`: system and reformulation prompts.

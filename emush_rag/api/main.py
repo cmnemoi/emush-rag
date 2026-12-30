@@ -4,7 +4,6 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from opentelemetry import trace
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
-from opentelemetry.instrumentation.openai import OpenAIInstrumentor
 
 from emush_rag import __version__
 from emush_rag.api.dependencies import answer_user_question, rate_limiter
@@ -40,7 +39,6 @@ app.add_middleware(
 config = Config()
 
 FastAPIInstrumentor.instrument_app(app, tracer_provider=tracer_provider)
-OpenAIInstrumentor().instrument(tracer_provider=tracer_provider)
 
 
 @app.get("/")

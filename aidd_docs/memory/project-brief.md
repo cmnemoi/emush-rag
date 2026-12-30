@@ -17,7 +17,7 @@
 | Document | a wiki page (`content` plus `title`, `link`, `source`), split into chunks before indexing |
 | Indexation | scrape the wikis, split, embed, and load a new version of the vector store |
 | Reformulation | rewriting the question with the chat history into a standalone question before retrieval |
-| Index alias | `emush_rag`, the name the API reads; it points to the published index version |
+| Index alias | `emush_rag_e5_small`, the name the API reads; it points to the published index version |
 
 ## Key features
 

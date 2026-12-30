@@ -50,8 +50,11 @@ class FakeEmbedder(Embedder):
 
     dimension = 16
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
-        return [self._embed(text) for text in texts]
+    def embed_documents(self, documents: list[str]) -> list[list[float]]:
+        return [self._embed(document) for document in documents]
+
+    def embed_question(self, question: str) -> list[float]:
+        return self._embed(question)
 
     def _embed(self, text: str) -> list[float]:
         # The last component is constant, so that no vector is null: cosine similarity is undefined for those.

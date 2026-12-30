@@ -1,8 +1,9 @@
 from datetime import datetime
+from functools import cache
 
+from emush_rag.adapters.claude_llm_client import ClaudeLLMClient
 from emush_rag.adapters.in_memory_rate_limiter import InMemoryRateLimiter
-from emush_rag.adapters.openai_embedder import OpenAIEmbedder
-from emush_rag.adapters.openai_llm_client import OpenAILLMClient
+from emush_rag.adapters.local_embedder import LocalEmbedder
 from emush_rag.adapters.opensearch_vector_store import OpenSearchVectorStore
 from emush_rag.config import Config
 from emush_rag.ports.rate_limiter import RateLimiter
@@ -23,10 +24,8 @@ def rate_limiter(datetime_provider: type[datetime] = datetime) -> RateLimiter:  
     )
 
 
-def _llm_client() -> OpenAILLMClient:
-    return OpenAILLMClient(
-        model=config.chat_model, api_key=config.openrouter_api_key, base_url=config.llm_api_base_url
-    )
+def _llm_client() -> ClaudeLLMClient:
+    return ClaudeLLMClient(model=config.chat_model, effort=config.chat_effort, api_key=config.anthropic_api_key)
 
 
 def _vector_store() -> OpenSearchVectorStore:
@@ -34,14 +33,11 @@ def _vector_store() -> OpenSearchVectorStore:
         host=config.vector_store_url,
         port=config.vector_store_port,
         alias=config.index_alias,
-        embedder=embedder(),
+        embedder=_embedder(),
     )
 
 
-def embedder() -> OpenAIEmbedder:
-    return OpenAIEmbedder(
-        model=config.embedding_model,
-        dimension=config.embedding_dimension,
-        api_key=config.openrouter_api_key,
-        base_url=config.llm_api_base_url,
-    )
+@cache
+def _embedder() -> LocalEmbedder:
+    """Shared by all requests: each loaded model takes hundreds of megabytes."""
+    return LocalEmbedder()

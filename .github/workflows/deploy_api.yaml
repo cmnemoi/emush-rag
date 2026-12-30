@@ -96,9 +96,9 @@ jobs:
         env:
           IMAGE_TAG: ${{ needs.build-and-push.outputs.image-tag }}
           GF_SECURITY_ADMIN_PASSWORD: ${{ secrets.GF_SECURITY_ADMIN_PASSWORD }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY_PROD }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_PROD }}
         with:
-          envs: IMAGE_TAG,GF_SECURITY_ADMIN_PASSWORD,OPENROUTER_API_KEY
+          envs: IMAGE_TAG,GF_SECURITY_ADMIN_PASSWORD,ANTHROPIC_API_KEY
           host: ${{ vars.SERVER_HOST }}
           username: ${{ vars.SERVER_USERNAME }}
           key: ${{ secrets.SERVER_SSH_KEY }}
