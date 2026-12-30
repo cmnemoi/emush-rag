@@ -3,7 +3,7 @@
 ## Stack
 
 - Python, managed with `uv`; FastAPI for the API, Typer for the indexation CLI.
-- OpenAI SDK pointed at OpenRouter for chat and embeddings (see `integration.md`).
+- Claude API for chat, local `multilingual-e5-small` model for embeddings (see `integration.md`).
 - OpenSearch as the vector store (see `database.md`).
 - OpenTelemetry to Jaeger, displayed by Grafana (see `deployment.md`).
 
@@ -17,7 +17,7 @@ flowchart LR
     Answer --> Ports[ports]
     Index --> Ports
     Ports -.implemented by.-> Adapters[adapters]
-    Adapters --> OpenRouter[(OpenRouter)]
+    Adapters --> Claude[(Claude API)]
     Adapters --> OpenSearch[(OpenSearch)]
 ```
 

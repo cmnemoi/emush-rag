@@ -17,12 +17,12 @@ classifiers = [
 
 dependencies = [
     "fastapi[standard]>=0.135.0",
-    "openai>=2.24.0",
     "opentelemetry-instrumentation-fastapi>=0.56b0",
-    "opentelemetry-instrumentation-openai>=0.52.6",
     "opentelemetry-exporter-otlp>=1.39.1",
     "langchain-text-splitters>=1.1.1",
     "opensearch-py>=3.2.0",
+    "anthropic>=2.25.0",
+    "fastembed>=0.10.0",
 ]
 
 [project.urls]

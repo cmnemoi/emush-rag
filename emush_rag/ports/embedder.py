@@ -7,5 +7,9 @@ class Embedder(ABC):
     dimension: int
 
     @abstractmethod
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed_documents(self, documents: list[str]) -> list[list[float]]:
+        pass
+
+    @abstractmethod
+    def embed_question(self, question: str) -> list[float]:
         pass

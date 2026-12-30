@@ -3,7 +3,7 @@
 ## Strategy
 
 - `tests/unit`: use cases against handwritten fakes of the ports.
-- `tests/integration`: each adapter against the real thing: OpenSearch in a testcontainer, OpenRouter over the network.
+- `tests/integration`: each adapter against the real thing: OpenSearch in a testcontainer, Claude over the network, the embedding model downloaded from Hugging Face.
 - `tests/e2e`: the FastAPI app through `TestClient` and the Typer CLI, with dependency overrides.
 
 ## Tools
@@ -16,7 +16,7 @@
 - Handwritten in-memory fakes over mocks, in `tests/test_doubles/`.
 - Time is injected (`datetime_provider`) and faked with `FakeDateTime`.
 - Given-When-Then structure; test names state the expected behaviour with "should".
-- Integration tests call OpenRouter for real: they need `OPENROUTER_API_KEY` and cost credits.
+- One integration test calls Claude for real: it needs `ANTHROPIC_API_KEY` and is skipped without it.
 
 ## Run
 

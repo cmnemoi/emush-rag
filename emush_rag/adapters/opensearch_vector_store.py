@@ -59,7 +59,7 @@ class OpenSearchVectorStore(VectorStore):
         if not documents:
             return
 
-        embeddings = self.embedder.embed([document.content for document in documents])
+        embeddings = self.embedder.embed_documents([document.content for document in documents])
         helpers.bulk(
             self.client,
             (
@@ -76,7 +76,7 @@ class OpenSearchVectorStore(VectorStore):
         )
 
     def get_relevant_documents(self, query: str, max_relevant_documents: int) -> list[Document]:
-        [query_embedding] = self.embedder.embed([query])
+        query_embedding = self.embedder.embed_question(query)
         response = self.client.search(
             index=self.alias,
             body={

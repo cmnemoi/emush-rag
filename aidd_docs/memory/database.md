@@ -7,7 +7,8 @@
 ## Main entities
 
 - One kind of record: a document chunk with its metadata and its embedding.
-- Versioned indices `emush_rag-<timestamp>` behind the alias `emush_rag`, which the API reads.
+- Versioned indices `emush_rag_e5_small-<timestamp>` behind the alias `emush_rag_e5_small`, which the API reads.
+- The alias is named after the embedding model: changing model means changing alias, indexing under it, then deploying the API.
 
 ## Conventions
 

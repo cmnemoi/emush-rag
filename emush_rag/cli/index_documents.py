@@ -4,7 +4,7 @@ from emush_rag.adapters.file_system_json_document_reader import FileSystemJsonDo
 from emush_rag.adapters.langchain_recursive_character_document_splitter import (
     LangchainRecursiveCharacterDocumentSplitter,
 )
-from emush_rag.adapters.openai_embedder import OpenAIEmbedder
+from emush_rag.adapters.local_embedder import LocalEmbedder
 from emush_rag.adapters.opensearch_vector_store import OpenSearchVectorStore
 from emush_rag.config import Config
 from emush_rag.ports.embedder import Embedder
@@ -52,13 +52,7 @@ def create_app(embedder: Embedder) -> typer.Typer:
 
 
 def app() -> None:
-    embedder = OpenAIEmbedder(
-        model=config.embedding_model,
-        dimension=config.embedding_dimension,
-        api_key=config.openrouter_api_key,
-        base_url=config.llm_api_base_url,
-    )
-    create_app(embedder=embedder)()
+    create_app(embedder=LocalEmbedder())()
 
 
 if __name__ == "__main__":
